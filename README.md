@@ -13,7 +13,7 @@ Add `renovate.json` to the repo root:
 }
 ```
 
-For a repo whose pull-request tests really exercise the code, and where merging to `main` does not publish anything live (no website deploy, no image or firmware that devices pick up), also extend `local>ColumbiaGadgetWorks/renovate-config:automerge`.
+For a repo whose pull-request tests really exercise the code, also extend `local>ColumbiaGadgetWorks/renovate-config:automerge`. Leave it off where the PR checks only build (no tests), so those updates wait for a person.
 
 ## What the presets do
 
