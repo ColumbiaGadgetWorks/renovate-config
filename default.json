@@ -12,6 +12,7 @@
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
   "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": { "osvVulnerabilitySummary": "unresolved" },
   "packageRules": [
     {
       "description": "GitHub Actions: one grouped PR, merged automatically once the repo's checks pass (repos without checks are never merged automatically)",
