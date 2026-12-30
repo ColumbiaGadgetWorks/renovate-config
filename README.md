@@ -22,6 +22,7 @@ For a repo whose pull-request tests really exercise the code, also extend `local
 - Opens update PRs once a week, Monday before 6am Central, at most 5 at a time.
 - Waits 3 days after a release before proposing it, so a broken or malicious release is usually pulled before it reaches us.
 - Pins GitHub Actions to exact commits (with the version as a comment) and keeps them updated in one grouped PR. That PR merges itself once the repo's checks pass; a repo with no checks never merges automatically.
+- Once a week, one PR updates the indirect packages in lock files, so most security fixes for them arrive without manual work. It never merges itself, and the 3 day wait may not apply to it.
 - Major updates wait until someone ticks them on the repo's Dependency Dashboard issue.
 - Security fixes (from GitHub's alerts and the OSV database) are proposed right away, outside the weekly schedule.
 
