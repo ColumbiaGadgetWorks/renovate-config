@@ -5,6 +5,19 @@
     {
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true
+    },
+    {
+      "description": "A newer base image (Python 3.12 to 3.13 is a minor update) waits for a person: PR checks often do not build the image",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
+    },
+    {
+      "description": "The same for the Python, Node or Hugo version the checks run on",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false
     }
   ]
 }
