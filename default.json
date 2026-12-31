@@ -8,23 +8,32 @@
     "customManagers:dockerfileVersions"
   ],
   "timezone": "America/Chicago",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["on monday"],
   "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
   "minimumReleaseAge": "3 days",
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": { "osvVulnerabilitySummary": "unresolved" },
   "lockFileMaintenance": {
     "description": "Weekly PR that updates the indirect packages in lock files, which Renovate does not update otherwise. Always merged by hand, also in repos that automerge",
     "enabled": true,
-    "schedule": ["before 6am on monday"],
+    "schedule": ["on monday"],
     "automerge": false
   },
   "packageRules": [
     {
-      "description": "GitHub Actions: one grouped PR, merged automatically once the repo's checks pass (repos without checks are never merged automatically)",
+      "description": "GitHub Actions: one grouped PR, merged automatically once the repo's checks pass (repos without checks are never merged automatically). Only the actions: a newer Python or Node for the tests is a PR of its own",
       "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
       "groupName": "GitHub Actions",
       "automerge": true
+    },
+    {
+      "description": "Pinning an action to the commit it already runs is not a new release, so it does not wait",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["pinDigest"],
+      "minimumReleaseAge": null
     },
     {
       "description": "Major updates wait for approval on the Dependency Dashboard",
